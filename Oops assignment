@@ -1,0 +1,112 @@
+Problem 1: Class and Object
+class Car:
+    def __init__(self, brand, model, year):
+        self.brand = brand
+        self.model = model
+        self.year = year
+
+brand, model, year = input().split()
+year = int(year)
+
+car1 = Car(brand, model, year)
+
+print("Brand:", car1.brand)
+print("Model:", car1.model)
+print("Year:", car1.year)
+
+Problem 2: Encapsulation
+class BankAccount:
+    def __init__(self, account_number, balance):
+        self.__account_number = account_number
+        self.__balance = 0
+        if balance >= 0:
+            self.__balance = balance
+
+    def get_account_number(self):
+        return self.__account_number
+
+    def get_balance(self):
+        return self.__balance
+
+    def set_balance(self, amount):
+        if amount >= 0:
+            self.__balance = amount
+
+acc_no, balance = input().split()
+balance = int(balance)
+
+account = BankAccount(acc_no, balance)
+
+print("Account Number:", account.get_account_number())
+print("Balance:", account.get_balance())
+
+Problem 3: Inheritance
+class Animal:
+    def make_sound(self):
+        print("Animal makes sound")
+
+class Dog(Animal):
+    def make_sound(self):
+        print("Bark")
+
+dog = Dog()
+dog.make_sound()
+
+Problem 4: Polymorphism
+
+class Shape:
+    def area(self):
+        pass
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return 3.14 * self.radius * self.radius
+
+class Rectangle(Shape):
+    def __init__(self, length, width):
+        self.length = length
+        self.width = width
+
+    def area(self):
+        return self.length * self.width
+
+shape1 = input().split()
+if shape1[0] == "Circle":
+    radius = int(shape1[1])
+    circle = Circle(radius)
+    print("Area of Circle:", circle.area())
+
+shape2 = input().split()
+if shape2[0] == "Rectangle":
+    length = int(shape2[1])
+    width = int(shape2[2])
+    rectangle = Rectangle(length, width)
+    print("Area of Rectangle:", rectangle.area())
+
+Problem 5: Abstraction
+
+from abc import ABC, abstractmethod
+
+class Vehicle(ABC):
+    @abstractmethod
+    def start(self):
+        pass
+
+class Car(Vehicle):
+    def start(self):
+        print("Car is starting...")
+
+class Bike(Vehicle):
+    def start(self):
+        print("Bike is starting...")
+
+car = Car()
+bike = Bike()
+
+car.start()
+bike.start()
+
+
